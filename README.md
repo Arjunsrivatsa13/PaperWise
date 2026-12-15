@@ -21,6 +21,9 @@ Turn research papers into connected knowledge. Turn knowledge into discovery.
 - 🔐 Secure Research Workspaces with authentication and user-level document isolation
 
 # 🧠 Research Assistant
+
+<img width="1454" height="794" alt="Screenshot 2026-12-11 at 10 41 33 PM" src="https://github.com/user-attachments/assets/a45db882-add6-44d2-90ca-90345e483913" />
+
 PAPERWISE uses retrieval-augmented generation (RAG) to answer questions using content from uploaded papers.
 
 Uploaded Research Papers
@@ -40,6 +43,9 @@ Answer with Page-Aware Citations
 The assistant can respond cautiously when the uploaded papers do not contain enough evidence to answer a question.
 
 # 📄 Paper Analysis
+
+<img width="1454" height="794" alt="Screenshot 2026-12-11 at 10 40 34 PM" src="https://github.com/user-attachments/assets/9b502e81-a5c8-4f2e-bb9a-da4aa946ae8e" />
+
 PAPERWISE processes academic PDFs and extracts structured research information, including:
 - Research objectives
 - Methodologies
