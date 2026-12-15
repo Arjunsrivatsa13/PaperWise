@@ -50,16 +50,6 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
-    allow_origin_regex=settings.CORS_ORIGIN_REGEX.strip() or None,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
 @app.middleware("http")
 async def global_rate_limit_middleware(request: Request, call_next):
     if request.url.path.startswith("/api/") and request.url.path != "/api/health":
@@ -70,6 +60,17 @@ async def global_rate_limit_middleware(request: Request, call_next):
             detail = getattr(exc, "detail", "Too many requests.")
             return JSONResponse(status_code=status_code, content={"detail": detail})
     return await call_next(request)
+
+
+# Register CORSMiddleware last so it wraps all other middlewares (including 429 rate-limit responses)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX.strip() or None,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.exception_handler(Exception)

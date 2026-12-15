@@ -20,8 +20,8 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     SECRET_KEY: str = "paperwise-dev-secret-change-in-production-min-32-chars"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
-    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174"
-    CORS_ORIGIN_REGEX: str = ""
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,https://paper-wise-seven.vercel.app"
+    CORS_ORIGIN_REGEX: str = r"https://.*\.vercel\.app"
 
     DATABASE_URL: str = f"sqlite:///{(BACKEND_DIR / 'data' / 'paperwise.db').as_posix()}"
     UPLOAD_DIR: str = str(BACKEND_DIR / "data" / "uploads")
