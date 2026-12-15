@@ -17,7 +17,7 @@ Turn research papers into connected knowledge. Turn knowledge into discovery.
 - 📤 DOCX and PDF Export for literature review drafts
 - 🔐 Secure Research Workspaces with authentication and user-level document isolation
 
-##🧠 Research Assistant
+# 🧠 Research Assistant
 PAPERWISE uses retrieval-augmented generation (RAG) to answer questions using content from uploaded papers.
 
 Uploaded Research Papers
@@ -36,7 +36,7 @@ Answer with Page-Aware Citations
 
 The assistant can respond cautiously when the uploaded papers do not contain enough evidence to answer a question.
 
-##📄 Paper Analysis
+# 📄 Paper Analysis
 PAPERWISE processes academic PDFs and extracts structured research information, including:
 - Research objectives
 - Methodologies
@@ -45,7 +45,7 @@ PAPERWISE processes academic PDFs and extracts structured research information, 
 - Page-level source references
 The extracted information can be used to explore individual papers or compare findings across a collection.
 
-##📊 Multi-Paper Comparison
+# 📊 Multi-Paper Comparison
 Researchers can compare multiple papers using structured views that help highlight:
 - Similarities and differences
 - Methods and study approaches
@@ -53,7 +53,7 @@ Researchers can compare multiple papers using structured views that help highlig
 - Research themes across a document collection
 Interactive charts can help visualize selected research dimensions.
 
-##🧭 Research Gap Exploration
+# 🧭 Research Gap Exploration
 PAPERWISE helps researchers explore potential gaps in the papers they upload.
 
 The platform can:
@@ -62,7 +62,7 @@ The platform can:
 - Highlight themes and underexplored directions across a collection.
 Note: AI-inferred opportunities are suggestions for further investigation, not verified conclusions.
 
-##📝 Literature Review Drafting
+# 📝 Literature Review Drafting
 PAPERWISE can generate a structured, 11-section literature review draft using selected research papers.
 
 Researchers can:
@@ -71,7 +71,7 @@ Researchers can:
 - Export the review to DOCX or PDF.
 Note: Review drafts should be verified against the cited source material before submission or publication.
 
-##🕸️ Knowledge Graphs
+# 🕸️ Knowledge Graphs
 Interactive knowledge graphs help researchers explore relationships between concepts found in uploaded papers.
 
 They can be used to:
@@ -79,7 +79,7 @@ They can be used to:
 - Explore related topics across papers.
 - Identify themes that may lead to new research questions.
 
-##🏗️ System Architecture
+# 🏗️ System Architecture
 
 ┌────────────────────────────────────────┐
 │              FRONTEND                  │
@@ -129,7 +129,7 @@ They can be used to:
 │ Literature Reviews · Knowledge Graphs  │
 └────────────────────────────────────────┘
 
-##🔄 Document Processing Pipeline
+# 🔄 Document Processing Pipeline
 
 Research Paper PDF
         ↓
@@ -143,7 +143,7 @@ Page References and Source Metadata
         ↓
 Indexing for Search and RAG
 
-##⚙️ Tech Stack
+# ⚙️ Tech Stack
 Frontend
 - React 18
 - TypeScript
@@ -183,7 +183,7 @@ Development and Deployment
 - Vercel
 - Render
 
-##🚀 Getting Started
+# 🚀 Getting Started
 Prerequisites
 Install the following before running PAPERWISE locally:
 - Python 3.9 or later
@@ -243,7 +243,7 @@ npm run dev
 The frontend runs at:
 http://localhost:5173
 
-##🧪 Testing and Build
+# 🧪 Testing and Build
 Run the backend tests:
 cd backend
 .venv/bin/pytest -v
@@ -259,7 +259,7 @@ Build the frontend for production:
 cd frontend
 npm run build
 
-##🌐 Deployment
+# 🌐 Deployment
 PAPERWISE uses separate hosting for its frontend and backend.
 Component	Platform
 Frontend	Vercel
@@ -283,7 +283,7 @@ Frontend Environment Variables
 VITE_API_BASE_URL
 Keep API keys and private credentials on the backend. For production, configure persistent storage for uploaded PDFs and the ChromaDB index, and use a persistent database suitable for the deployment.
 
-##🔐 Security Considerations
+# 🔐 Security Considerations
 - Store API keys and credentials in environment variables or a secrets manager.
 - Use a strong, randomly generated application secret.
 - Restrict CORS to trusted frontend origins.
@@ -292,7 +292,7 @@ Keep API keys and private credentials on the backend. For production, configure 
 - Treat uploaded files and their contents as untrusted input.
 - Avoid committing .env files or sensitive credentials.
 
-##🎯 Project Goals
+# 🎯 Project Goals
 PAPERWISE was built to explore:
 - AI-assisted academic research workflows
 - Retrieval-augmented generation for research papers
@@ -303,7 +303,7 @@ PAPERWISE was built to explore:
 - Knowledge graph exploration
 - Secure, full-stack application development
 
-##🔮 Future Improvements
+# 🔮 Future Improvements
 Potential future development includes:
 - Broader cross-domain research discovery
 - Stronger citation verification and evidence traceability
@@ -313,14 +313,14 @@ Potential future development includes:
 - Improved support for large research collections
 - More LLM providers and model configuration options
 
-##📄 Project Information
+# 📄 Project Information
 Field	Details
 Project name	PAPERWISE
 Category	Artificial intelligence, NLP, full-stack development, and RAG
 Project type	Academic research intelligence platform
 Repository	Arjunsrivatsa13/PaperWise
 
-##⭐ Why PAPERWISE?
+# ⭐ Why PAPERWISE?
 Academic research involves more than reading papers one at a time. Researchers need to compare methods, connect findings, assess evidence, and identify questions that deserve further study.
 
 PAPERWISE brings these workflows into one platform and helps make research collections easier to search, understand, and explore.
