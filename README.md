@@ -1,10 +1,10 @@
-##PAPERWISE 📚
+# PAPERWISE 📚
 AI-powered research intelligence for analyzing papers, connecting findings, and exploring what to study next.
 
 PAPERWISE is an academic research platform that transforms research papers into structured, interconnected knowledge. It helps researchers analyze papers, compare studies, explore research gaps, draft literature reviews, and discover relationships between concepts.
 Turn research papers into connected knowledge. Turn knowledge into discovery.
 
-##✨ Features
+# ✨ Features
 - 📄 Research Paper Analysis to extract objectives, methods, findings, and limitations
 - 🔎 Page-Aware Citations to trace answers back to their source pages
 - 📊 Multi-Paper Comparison with structured comparison matrices and interactive charts
