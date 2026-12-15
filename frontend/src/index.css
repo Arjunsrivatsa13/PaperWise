@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --pw-primary: #7047D7;
+  --pw-secondary: #8C62E8;
+  --pw-accent-pink: #E88ABF;
+  --pw-light-purple: #F4EEFF;
+  --pw-light-pink: #FFF0F7;
+  --pw-bg-main: #FFFFFF;
+  --pw-bg-secondary: #FAF8FF;
+  --pw-bg-card: #FFFFFF;
+  --pw-text-primary: #28243A;
+  --pw-text-secondary: #817B91;
+  --pw-border: #E9E2F3;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--pw-bg-main);
+    color: var(--pw-text-primary);
+  }
+
+  .font-editorial {
+    font-family: 'Newsreader', Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--pw-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> modal scroll containment & light backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid var(--pw-border);
+  border-radius: 1rem;
+  background-color: var(--pw-bg-card);
+  color: var(--pw-text-primary);
+  box-shadow: 0 28px 60px -16px rgba(112, 71, 215, 0.16), 0 8px 24px -8px rgba(40, 36, 58, 0.08);
+  max-width: calc(100vw - 2rem);
+}
+
+dialog::backdrop {
+  background-color: rgba(250, 248, 255, 0.72);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Precision light-theme surfaces */
+.pw-card {
+  background-color: var(--pw-bg-card);
+  border: 1px solid var(--pw-border);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(40, 36, 58, 0.03), 0 6px 20px rgba(112, 71, 215, 0.035);
+}
+
+.pw-glass-light {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(233, 226, 243, 0.9);
+  box-shadow: 0 12px 32px -12px rgba(112, 71, 215, 0.10);
+}
+
+.pw-aurora-light {
+  background:
+    radial-gradient(60% 55% at 15% 10%, rgba(244, 238, 255, 0.95) 0%, rgba(244, 238, 255, 0) 70%),
+    radial-gradient(50% 50% at 88% 12%, rgba(255, 240, 247, 0.95) 0%, rgba(255, 240, 247, 0) 72%),
+    linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 100%);
+}
+
+.pw-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(233, 226, 243, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(233, 226, 243, 0.45) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.pw-dot-grid {
+  background-image: radial-gradient(#DED3F0 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

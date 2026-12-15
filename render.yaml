@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: paperwise-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_NAME
+        value: PAPERWISE
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CORS_ORIGIN_REGEX
+        value: "https://.*\\.vercel\\.app"
+      - key: DATABASE_URL
+        value: sqlite:///./data/paperwise.db
+      - key: UPLOAD_DIR
+        value: ./data/uploads
+      - key: CHROMA_DIR
+        value: ./data/chroma
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3-flash-preview
+      - key: LLM_FALLBACK_MODELS
+        value: gemini-3.1-flash-lite,gemini-3.1-flash-lite-preview
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: EMBEDDING_MODEL
+        value: text-embedding-004
