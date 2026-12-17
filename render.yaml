@@ -35,4 +35,4 @@ services:
       - key: EMBEDDING_PROVIDER
         value: gemini
       - key: EMBEDDING_MODEL
-        value: text-embedding-004
+        value: gemini-embedding-001

@@ -118,7 +118,7 @@ def get_embedder(provider: str, model_name: str) -> BaseEmbedder:
     if prov == "openai":
         return OpenAIEmbedder(settings.OPENAI_API_KEY, settings.OPENAI_BASE_URL, model_name)
     if prov == "gemini":
-        return GeminiEmbedder(settings.GEMINI_API_KEY, model_name)
+        return GeminiEmbedder(settings.effective_gemini_api_key, model_name)
     if prov == "deterministic_test":
         return DeterministicTestEmbedder()
     return SentenceTransformerEmbedder(model_name)

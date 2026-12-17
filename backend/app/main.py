@@ -82,6 +82,15 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     )
 
 
+@app.get("/", tags=["Health"])
+def root():
+    return {
+        "status": "ok",
+        "app": settings.APP_NAME,
+        "health": "/api/health",
+    }
+
+
 @app.get("/api/health", tags=["Health"])
 def health_check():
     return {
