@@ -150,11 +150,15 @@ def run_document_processing_pipeline(document_id: str, vector_store: Optional[Ve
                 }
             )
 
-        doc.processing_stage = "Generating embeddings and indexing in ChromaDB"
-        doc.processing_progress = 80
+        doc.processing_stage = "Generating embeddings"
+        doc.processing_progress = 75
         db.commit()
 
         vs.delete_document(doc.id, doc.user_id)
+        doc.processing_stage = "Indexing vectors in ChromaDB"
+        doc.processing_progress = 85
+        db.commit()
+
         vs.index_chunks(chroma_items)
 
         doc.processing_status = "completed"
@@ -166,6 +170,7 @@ def run_document_processing_pipeline(document_id: str, vector_store: Optional[Ve
 
     except Exception as exc:
         logger.exception("Document processing failed for %s: %s", document_id, exc)
+        db.rollback()
         doc = db.query(Document).filter(Document.id == document_id).first()
         if doc:
             doc.processing_status = "failed"

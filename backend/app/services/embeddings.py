@@ -3,7 +3,9 @@ from __future__ import annotations
 import hashlib
 import math
 import os
+import random
 import re
+import time
 from functools import lru_cache
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
@@ -87,25 +89,74 @@ class OpenAIEmbedder(BaseEmbedder):
 
 
 class GeminiEmbedder(BaseEmbedder):
-    def __init__(self, api_key: str, model: str = "text-embedding-004") -> None:
+    _BATCH_SIZE = 50
+    _MAX_RETRIES = 4
+    _RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+
+    def __init__(self, api_key: str, model: str = "gemini-embedding-001") -> None:
         if not api_key:
             raise LLMConfigurationError("GEMINI_API_KEY required for Gemini embeddings.")
         self.api_key = api_key
         self.model = model
 
+    def _post_with_retry(self, client: httpx.Client, url: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        last_exc: Optional[Exception] = None
+        for attempt in range(self._MAX_RETRIES):
+            try:
+                resp = client.post(url, params={"key": self.api_key}, json=payload)
+                if resp.status_code in self._RETRYABLE_STATUS:
+                    wait_s = min(16.0, (1.5 ** attempt) + random.uniform(0.1, 0.6))
+                    logger.warning(
+                        "Gemini embedding returned HTTP %s (attempt %d/%d); retrying in %.2fs",
+                        resp.status_code,
+                        attempt + 1,
+                        self._MAX_RETRIES,
+                        wait_s,
+                    )
+                    time.sleep(wait_s)
+                    continue
+                resp.raise_for_status()
+                return resp.json()
+            except (httpx.TimeoutException, httpx.NetworkError) as exc:
+                last_exc = exc
+                wait_s = min(16.0, (1.5 ** attempt) + random.uniform(0.1, 0.6))
+                logger.warning(
+                    "Gemini embedding network/timeout error (%s, attempt %d/%d); retrying in %.2fs",
+                    type(exc).__name__,
+                    attempt + 1,
+                    self._MAX_RETRIES,
+                    wait_s,
+                )
+                time.sleep(wait_s)
+        if last_exc:
+            raise last_exc
+        raise RuntimeError(f"Gemini embedding request failed after {self._MAX_RETRIES} attempts.")
+
     def embed_texts(self, texts: List[str]) -> List[List[float]]:
         if not texts:
             return []
         vectors: List[List[float]] = []
+        batch_url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:batchEmbedContents"
         with httpx.Client(timeout=60) as client:
-            for text in texts:
-                resp = client.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:embedContent",
-                    params={"key": self.api_key},
-                    json={"content": {"parts": [{"text": text}]}},
-                )
-                resp.raise_for_status()
-                vectors.append(resp.json()["embedding"]["values"])
+            for start in range(0, len(texts), self._BATCH_SIZE):
+                batch = texts[start : start + self._BATCH_SIZE]
+                payload = {
+                    "requests": [
+                        {
+                            "model": f"models/{self.model}",
+                            "content": {"parts": [{"text": text}]},
+                        }
+                        for text in batch
+                    ]
+                }
+                data = self._post_with_retry(client, batch_url, payload)
+                batch_embeddings = data.get("embeddings") or []
+                if len(batch_embeddings) != len(batch):
+                    raise RuntimeError(
+                        f"Gemini batchEmbedContents returned {len(batch_embeddings)} vectors for {len(batch)} texts."
+                    )
+                for item in batch_embeddings:
+                    vectors.append(item["values"])
         return vectors
 
 
@@ -135,8 +186,11 @@ class VectorStoreService:
         self.settings = settings or get_settings()
         self.settings.ensure_directories()
         self._client = chromadb.PersistentClient(path=self.settings.CHROMA_DIR)
+        collection_name = "paperwise_chunks"
+        if embedder is None and self.settings.EMBEDDING_PROVIDER.lower().strip() == "gemini":
+            collection_name = "paperwise_chunks_gemini"
         self._collection = self._client.get_or_create_collection(
-            name="paperwise_chunks",
+            name=collection_name,
             metadata={"hnsw:space": "cosine"},
         )
         self._embedder = embedder

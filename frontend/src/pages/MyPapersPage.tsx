@@ -72,12 +72,47 @@ export const MyPapersPage: React.FC = () => {
     const hasPending = docs.some(
       (d) => d.processing_status === 'queued' || d.processing_status === 'processing',
     );
-    if (!hasPending) return;
-    const timer = window.setInterval(() => {
-      void fetchDocs();
-    }, 2000);
-    return () => window.clearInterval(timer);
-  }, [docs, fetchDocs]);
+    if (!hasPending || !activeWorkspace) return;
+
+    let cancelled = false;
+    let consecutiveFailures = 0;
+    let timerId: number | undefined;
+
+    const poll = async () => {
+      if (cancelled) return;
+      try {
+        const list = await apiRequest<DocumentItem[]>(
+          `/api/documents?workspace_id=${encodeURIComponent(activeWorkspace.id)}`,
+        );
+        if (cancelled) return;
+        consecutiveFailures = 0;
+        setDocs(list);
+        const stillPending = list.some(
+          (d) => d.processing_status === 'queued' || d.processing_status === 'processing',
+        );
+        if (stillPending) {
+          timerId = window.setTimeout(() => void poll(), 2500);
+        }
+      } catch (err) {
+        if (cancelled) return;
+        consecutiveFailures += 1;
+        if (consecutiveFailures === 3) {
+          pushToast(
+            err instanceof Error ? err.message : 'Temporary connection issue while checking processing status.',
+            'error',
+          );
+        }
+        const backoffMs = Math.min(15000, 2500 * Math.pow(2, consecutiveFailures - 1));
+        timerId = window.setTimeout(() => void poll(), backoffMs);
+      }
+    };
+
+    timerId = window.setTimeout(() => void poll(), 2500);
+    return () => {
+      cancelled = true;
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    };
+  }, [docs, activeWorkspace, pushToast]);
 
   useEffect(() => {
     return () => {
