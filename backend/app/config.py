@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -56,6 +58,22 @@ class Settings(BaseSettings):
     # Rate Limiting
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 120
     LLM_RATE_LIMIT_PER_MINUTE: int = 30
+
+    @model_validator(mode="after")
+    def _configure_render_safe_embeddings(self) -> "Settings":
+        # Render free-tier containers have 512 MB RAM; loading PyTorch + sentence-transformers
+        # during PDF indexing causes an OOM crash. Use Gemini embeddings automatically on Render
+        # unless EMBEDDING_PROVIDER was explicitly configured.
+        if (
+            os.getenv("RENDER", "").lower() == "true"
+            and "EMBEDDING_PROVIDER" not in os.environ
+            and self.EMBEDDING_PROVIDER == "sentence_transformers"
+            and self.effective_gemini_api_key
+        ):
+            self.EMBEDDING_PROVIDER = "gemini"
+            if "EMBEDDING_MODEL" not in os.environ:
+                self.EMBEDDING_MODEL = "gemini-embedding-001"
+        return self
 
     @property
     def effective_gemini_api_key(self) -> str:
