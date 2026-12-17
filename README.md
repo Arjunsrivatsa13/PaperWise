@@ -55,6 +55,9 @@ PAPERWISE processes academic PDFs and extracts structured research information, 
 The extracted information can be used to explore individual papers or compare findings across a collection.
 
 # 📊 Multi-Paper Comparison
+
+<img width="1470" height="835" alt="Screenshot 2026-12-17 at 12 01 14 PM" src="https://github.com/user-attachments/assets/a830d03f-eea9-4dc1-a7aa-ed89d10821cd" />
+
 Researchers can compare multiple papers using structured views that help highlight:
 - Similarities and differences
 - Methods and study approaches
@@ -63,6 +66,9 @@ Researchers can compare multiple papers using structured views that help highlig
 Interactive charts can help visualize selected research dimensions.
 
 # 🧭 Research Gap Exploration
+
+<img width="1470" height="835" alt="Screenshot 2026-12-17 at 12 01 56 PM" src="https://github.com/user-attachments/assets/d355bfab-f154-4ac0-81f6-f895feca6701" />
+
 PAPERWISE helps researchers explore potential gaps in the papers they upload.
 
 The platform can:
@@ -72,6 +78,9 @@ The platform can:
 Note: AI-inferred opportunities are suggestions for further investigation, not verified conclusions.
 
 # 📝 Literature Review Drafting
+
+<img width="1470" height="835" alt="Screenshot 2026-12-17 at 12 03 31 PM" src="https://github.com/user-attachments/assets/681681ad-f583-429f-9989-6bae5ce7a1a8" />
+
 PAPERWISE can generate a structured, 11-section literature review draft using selected research papers.
 
 Researchers can:
@@ -81,6 +90,9 @@ Researchers can:
 Note: Review drafts should be verified against the cited source material before submission or publication.
 
 # 🕸️ Knowledge Graphs
+
+<img width="1470" height="835" alt="Screenshot 2026-12-17 at 12 03 44 PM" src="https://github.com/user-attachments/assets/5ea7afba-fe68-4ba1-acf1-1ced5f0c38e7" />
+
 Interactive knowledge graphs help researchers explore relationships between concepts found in uploaded papers.
 
 They can be used to:
